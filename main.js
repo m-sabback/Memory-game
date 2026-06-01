@@ -1,91 +1,67 @@
-// const rootElem = document.getElementById("root");
-// const imgs = document.createElement("div");
-// imgs.className = `board`;
-//
-// function getImg(num) {
-//   const listOfImg = [];
-//   for (let i = 1; i <= num; i++) {
-//     const img = document.createElement("img");
-//     img.src = `./image/image${i}.png`;
-//     img.style.height = "200px";
-//     img.style.width = "200px";
-//     img.dataset.id = i;
-//     img.classList.add("memory-card");
-//
-//     listOfImg.push(img);
-//   }
-//   console.log(listOfImg);
-//   shuffleImage(listOfImg);
-// }
-//
-// function checkMatch() {
-//   const flippedCards = document.querySelectorAll(".flipped");
-//   if (flippedCards.length === 2) {
-//     console.log(flippedCards);
-//   }
-//   console.log("checkMatch: ", flippedCards);
-// }
-//
-// function shuffleImage(images) {
-//   const newListOfImages = [
-//     ...images.map((img) => img.cloneNode(true)),
-//     ...images.map((img) => img.cloneNode(true)),
-//   ];
-//   for (let i = newListOfImages.length - 1; i > 0; i--) {
-//     let randomNumber = Math.floor(Math.random() * (i + 1));
-//     [newListOfImages[i], newListOfImages[randomNumber]] = [
-//       newListOfImages[randomNumber],
-//       newListOfImages[i],
-//     ];
-//   }
-//   createBoard(newListOfImages);
-// }
-//
-// function createBoard(list) {
-//   imgs.textContent = "";
-//   list.forEach((elem, i) => {
-//     const box = document.createElement("div");
-//     box.className = "box";
-//     elem.className = "img";
-//     elem.addEventListener("click", () => {
-//       elem.classList.toggle(".flipped");
-//       console.log("flip card fun");
-//       checkMatch();
-//     });
-//
-//     box.append(elem);
-//     imgs.append(box);
-//   });
-//   rootElem.append(imgs);
-// }
-//
-// getImg(6);
-// let first, second;
-// let index = 0;
-//
-// imgs.addEventListener("click", (e) => {
-//   if (e.target.classList.contains("img")) {
-//     if (first === undefined) {
-//       first = e.target.dataset.id;
-//       e.target.style.opacity = "1";
-//       return;
-//     } else {
-//       e.target.style.opacity = "1";
-//       second = e.target.dataset.id;
-//       if (first === second) {
-//         console.log("yse", first, second);
-//         first = undefined;
-//         second = undefined;
-//       } else {
-//         e.target.style.opacity = "1";
-//         setTimeout(() => {
-//           e.target.style.opacity = "0";
-//         }, 3000);
-//         first = undefined;
-//         second = undefined;
-//       }
-//     }
-//   } else {
-//     console.log("outside");
-//   }
-// });
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const rNum = Math.floor(Math.random() * (i + 1));
+    [array[i], array[rNum]] = [array[rNum], array[i]];
+  }
+}
+
+function createCard(value) {
+  const card = document.createElement("div");
+  card.classList.add("memory-card");
+  card.textContent = value;
+  card.addEventListener("click", flipCard);
+  return card;
+}
+
+function flipCard() {
+  this.classList.toggle("flipped");
+  checkMatch();
+}
+
+function checkMatch() {
+  const flippedCards = document.querySelectorAll(".flipped");
+
+  if (flippedCards.length === 2) {
+    const [card1, card2] = flippedCards;
+
+    if (card1.textContent === card2.textContent) {
+      setTimeout(() => {
+        card1.classList.add("matched");
+        card2.classList.add("matched");
+        card1.classList.remove("flipped");
+        card2.classList.remove("flipped");
+
+        checkWin();
+      }, 500);
+    } else {
+      setTimeout(() => {
+        card1.classList.remove("flipped");
+        card2.classList.remove("flipped");
+      }, 500);
+    }
+  }
+}
+
+function checkWin() {
+  const matchedCards = document.querySelectorAll(".matched");
+  if (matchedCards.length === 8) {
+    setTimeout(() => {
+      matchedCards.className = "";
+      initGame();
+      alert("Congratulations! You won!");
+    }, 500);
+  }
+}
+
+function initGame() {
+  const arr = [1, 2, 3, 4, 1, 2, 3, 4];
+  shuffleArray(arr);
+
+  const memoryGame = document.getElementById("root");
+  memoryGame.textContent = "";
+  arr.forEach((elem) => {
+    memoryGame.appendChild(createCard(elem));
+  });
+}
+
+window.addEventListener("DOMContentLoaded", initGame);

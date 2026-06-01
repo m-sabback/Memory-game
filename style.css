@@ -3,24 +3,38 @@
   margin: 0;
   box-sizing: border-box;
 }
-.board {
-  width: auto;
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+#root {
   display: grid;
-  grid-template-columns: repeat(4, 200px);
-  gap: 20px;
+  grid-template-columns: repeat(4, 100px);
+  gap: 10px;
+  border: 10px solid black;
+  border-radius: 20px;
+  padding: 10px;
 }
-
-.box {
-  background-color: black;
+.memory-card {
+  width: 100px;
+  height: 100px;
+  background-color: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  cursor: pointer;
+  border: 1px solid black;
+  border-radius: 20px;
 }
-
-img {
-  width: 100%;
-  opacity: 0;
-  border: 20px solid white;
-  background-size: cover;
+.flipped {
+  opacity: 1;
+  background-color: blue;
 }
-
-/* img:hover { */
-/*   opacity: 1; */
-/* } */
+.matched {
+  background-color: green;
+  opacity: 1;
+}
